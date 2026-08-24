@@ -18,27 +18,28 @@ export const business = {
   legalName: "Aurelle Beauty Studio",
   tagline: "Beauty, thoughtfully refined.",
 
-  /** ⚠️ PLACEHOLDER — replace with the real street address. */
+  /** ⚠️ PLACEHOLDER street/floor/landmark — area, city, state are real; replace the rest. */
   address: {
     line1: "12 Lotus Enclave, 2nd Floor",
     line2: "Near Palm Grove Signal",
-    area: "Koramangala",
-    city: "Bengaluru",
-    state: "Karnataka",
-    postalCode: "560034",
+    area: "Chandlodia",
+    city: "Ahmedabad",
+    state: "Gujarat",
+    /** ⚠️ Best-guess PIN for Chandlodia — verify and correct before launch. */
+    postalCode: "382481",
     country: "IN",
   },
 
-  /** ⚠️ PLACEHOLDER — replace with verified coordinates from Google Maps "Share location". */
+  /** ⚠️ PLACEHOLDER — approximate Chandlodia coordinates only. Replace with the exact pin from Google Maps "Share location" once the street address is final. */
   geo: {
-    latitude: 12.9352,
-    longitude: 77.6146,
+    latitude: 23.094,
+    longitude: 72.547,
   },
 
-  /** ⚠️ PLACEHOLDER — paste the real Google Maps place link and embed src. */
-  googleMapsUrl: "https://maps.google.com/?q=Aurelle+Beauty+Studio+Koramangala+Bengaluru",
+  /** ⚠️ PLACEHOLDER — paste the real Google Maps place link and embed src once the exact location is pinned. */
+  googleMapsUrl: "https://maps.google.com/?q=Aurelle+Beauty+Studio+Chandlodia+Ahmedabad",
   googleMapsEmbedSrc:
-    "https://www.google.com/maps?q=Koramangala,Bengaluru&output=embed",
+    "https://www.google.com/maps?q=Chandlodia,Ahmedabad&output=embed",
 
   /** ⚠️ PLACEHOLDER — replace with the real Google Business Profile URL once verified. */
   googleBusinessProfileUrl: "https://www.google.com/maps/place/?q=place_id:PLACEHOLDER",

@@ -2,10 +2,13 @@
 
 import { useId, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { Button, AnchorButton } from "@/components/ui/button";
 import { services } from "@/data/services";
 import { submitBooking } from "@/lib/booking";
+import { buildTelUrl } from "@/lib/whatsapp";
+import { business } from "@/config/business";
+import { useWhatsAppFallback } from "@/hooks/useWhatsAppFallback";
 import type { BookingRequest } from "@/types";
 
 type Errors = Partial<Record<keyof BookingRequest, string>>;
@@ -30,6 +33,7 @@ export function BookingForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
+  const { showFallback, notifyClicked } = useWhatsAppFallback();
 
   function validate(): Errors {
     const next: Errors = {};
@@ -64,6 +68,7 @@ export function BookingForm() {
     if (result.ok && result.redirectUrl) {
       setRedirectUrl(result.redirectUrl);
       setStatus("done");
+      notifyClicked();
       window.open(result.redirectUrl, "_blank", "noopener,noreferrer");
     } else {
       setStatus("error");
@@ -80,11 +85,33 @@ export function BookingForm() {
           confirm your slot shortly. If it didn&apos;t open automatically, use the button below.
         </p>
         <div className="mt-6 flex justify-center">
-          <AnchorButton href={redirectUrl} target="_blank" rel="noopener noreferrer" variant="whatsapp">
+          <AnchorButton
+            href={redirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="whatsapp"
+            onClick={notifyClicked}
+          >
             <MessageCircle className="size-4" aria-hidden />
             Continue to WhatsApp
           </AnchorButton>
         </div>
+
+        {showFallback && (
+          <div role="status" aria-live="polite" className="mx-auto mt-6 max-w-sm border border-sand bg-ivory p-4">
+            <p className="text-xs leading-relaxed text-espresso-soft">
+              Still nothing? You may not have WhatsApp on this device — call us instead and we&apos;ll take your
+              details directly.
+            </p>
+            <a
+              href={buildTelUrl()}
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-espresso underline underline-offset-4 hover:text-gilt"
+            >
+              <Phone className="size-3.5" aria-hidden />
+              Call us at {business.phoneDisplay}
+            </a>
+          </div>
+        )}
       </div>
     );
   }

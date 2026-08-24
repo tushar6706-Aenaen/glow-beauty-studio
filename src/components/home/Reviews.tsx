@@ -13,7 +13,7 @@ export function Reviews() {
           <SectionHeading
             id="reviews-heading"
             eyebrow="In our clients' words"
-            title="What it's like to visit Aurelle"
+            title={`What it's like to visit ${business.name.split(" ")[0]}`}
           />
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1" aria-hidden>

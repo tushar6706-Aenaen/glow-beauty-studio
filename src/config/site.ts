@@ -8,11 +8,10 @@ export const siteConfig = {
   /**
    * Representative photo used only in LocalBusiness JSON-LD (schema.ts).
    * Social-preview cards are generated separately by app/opengraph-image.tsx.
-   * ⚠️ Replace with a real, high-resolution photo of the salon (jpg/png,
-   * 1200px+ wide) once photography is available — search engines prefer a
-   * real photo over an illustration here.
+   * Currently the real hero photo — swap if a better representative shot
+   * becomes available.
    */
-  placeholderImage: "/images/hero/hero-main.svg",
+  placeholderImage: "/images/hero/hero-main.jpeg",
   twitterHandle: undefined as string | undefined,
 };
 

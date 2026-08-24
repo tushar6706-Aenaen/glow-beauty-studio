@@ -3,6 +3,7 @@ import { Sparkles, ShieldCheck, Heart, Gem } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
+import { business } from "@/config/business";
 
 const pillars = [
   {
@@ -34,7 +35,7 @@ export function SignatureExperience() {
         <div>
           <SectionHeading
             id="signature-heading"
-            eyebrow="The Aurelle approach"
+            eyebrow={`The ${business.name.split(" ")[0]} approach`}
             title="An experience built around attention, not volume"
             description="We keep our appointment book paced deliberately — fewer clients per day, more care per client."
           />
@@ -56,7 +57,7 @@ export function SignatureExperience() {
           <div className="relative aspect-[4/3] w-full overflow-hidden">
             <Image
               src="/images/about/story-1.svg"
-              alt="Interior of the Aurelle Beauty Studio treatment room"
+              alt={`Interior of the ${business.name} treatment room`}
               fill
               sizes="(min-width: 1024px) 45vw, 92vw"
               className="object-cover"
@@ -65,7 +66,7 @@ export function SignatureExperience() {
           <div className="relative mt-4 ml-auto aspect-[4/3] w-3/5 overflow-hidden border-4 border-ivory">
             <Image
               src="/images/about/story-2.svg"
-              alt="Stylist at Aurelle Beauty Studio attending to a client"
+              alt={`Stylist at ${business.name} attending to a client`}
               fill
               sizes="(min-width: 1024px) 27vw, 55vw"
               className="object-cover"

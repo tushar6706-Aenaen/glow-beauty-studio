@@ -29,8 +29,8 @@ export function buildLocalBusinessSchema() {
     priceRange: business.priceRange,
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${business.address.line1}, ${business.address.line2}`,
-      addressLocality: business.address.area,
+      streetAddress: `${business.address.line1}, ${business.address.line2}, ${business.address.area}`,
+      addressLocality: business.address.city,
       addressRegion: business.address.state,
       postalCode: business.address.postalCode,
       addressCountry: business.address.country,

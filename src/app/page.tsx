@@ -4,8 +4,6 @@ import { TrustStrip } from "@/components/home/TrustStrip";
 import { FeaturedServices } from "@/components/home/FeaturedServices";
 import { SignatureExperience } from "@/components/home/SignatureExperience";
 import { BeforeAfter } from "@/components/home/BeforeAfter";
-import { GalleryPreview } from "@/components/home/GalleryPreview";
-import { Offers } from "@/components/home/Offers";
 import { Reviews } from "@/components/home/Reviews";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { LocationSection } from "@/components/common/LocationSection";
@@ -32,8 +30,6 @@ export default function HomePage() {
       <FeaturedServices />
       <SignatureExperience />
       <BeforeAfter />
-      <GalleryPreview />
-      <Offers />
       <Reviews />
       <AboutPreview />
       <LocationSection />

@@ -52,8 +52,8 @@ export function Hero() {
           />
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand">
             <Image
-              src="/images/hero/hero-main.svg"
-              alt="Client receiving a beauty treatment at Aurelle Beauty Studio"
+              src="/images/hero/hero-main.jpeg"
+              alt={`Client seated in the reception area at ${business.name}`}
               fill
               priority
               sizes="(min-width: 1024px) 45vw, 92vw"

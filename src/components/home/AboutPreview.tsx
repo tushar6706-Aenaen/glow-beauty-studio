@@ -3,6 +3,7 @@ import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/common/Reveal";
+import { business } from "@/config/business";
 
 export function AboutPreview() {
   return (
@@ -12,7 +13,7 @@ export function AboutPreview() {
           <div className="relative aspect-[7/9] w-full max-w-sm overflow-hidden">
             <Image
               src="/images/about/owner.svg"
-              alt="Founder of Aurelle Beauty Studio"
+              alt={`Founder of ${business.name}`}
               fill
               sizes="(min-width: 1024px) 30vw, 80vw"
               className="object-cover"
@@ -25,7 +26,7 @@ export function AboutPreview() {
             id="about-preview-heading"
             eyebrow="Our story"
             title="Started with one chair, and a belief in doing less, better"
-            description="Aurelle began as a single-chair studio built on the idea that beauty services should feel personal, unhurried, and genuinely well done — not rushed through a checklist. That's still how we run every appointment today."
+            description={`${business.name} began as a single-chair studio built on the idea that beauty services should feel personal, unhurried, and genuinely well done — not rushed through a checklist. That's still how we run every appointment today.`}
           />
           <div className="mt-8">
             <LinkButton href="/about" variant="outline">
